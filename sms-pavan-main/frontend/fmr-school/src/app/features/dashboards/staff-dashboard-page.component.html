@@ -1,0 +1,79 @@
+<app-dashboard-shell tagline="Staff Dashboard" tone="blue">
+  <p class="welcome">Welcome, {{ username() }}.</p>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__head">
+        <div class="sidebar__title">Modules</div>
+        <div class="sidebar__hint">Select a section to view details</div>
+      </div>
+      @for (m of modules; track m.id) {
+        <button type="button" class="sidebar__btn" [class.sidebar__btn--active]="active() === m.id" (click)="select(m.id)">
+          {{ m.label }}
+        </button>
+      }
+    </aside>
+    <section class="panel">
+      @switch (active()) {
+        @case ('profile') {
+          <h2>Personal Profile</h2>
+          <ul>
+            <li>Update contact info, qualifications, photo</li>
+            <li>View assigned classes/subjects</li>
+          </ul>
+        }
+        @case ('attendance') {
+          <h2>Attendance</h2>
+          <ul>
+            <li>Mark daily student attendance</li>
+            <li>Track own attendance (if required)</li>
+          </ul>
+        }
+        @case ('academic-tools') {
+          <h2>Academic Tools</h2>
+          <ul>
+            <li>Upload lesson plans, assignments, study material</li>
+            <li>Access timetable</li>
+          </ul>
+        }
+        @case ('exams') {
+          <h2>Exams</h2>
+          <ul>
+            <li>Enter exam marks &amp; generate reports</li>
+            <li>Exam result analysis</li>
+          </ul>
+        }
+        @case ('communication') {
+          <h2>Communication</h2>
+          <ul>
+            <li>Messaging with admin, parents, other staff</li>
+            <li>Announcements &amp; circulars</li>
+          </ul>
+        }
+        @case ('finance') {
+          <h2>Finance (for relevant staff)</h2>
+          <ul>
+            <li>Fee collection records</li>
+            <li>Salary slips &amp; reimbursement requests</li>
+            <li>Fee collection status (for finance staff)</li>
+          </ul>
+        }
+        @case ('library-inventory') {
+          <h2>Library / Inventory (role-specific)</h2>
+          <ul>
+            <li>Issue/return books</li>
+            <li>Track stock of lab equipment, uniforms, etc.</li>
+          </ul>
+        }
+        @case ('reports') {
+          <h2>Reports &amp; Analytics</h2>
+          <ul>
+            <li>Student performance reports (per class/subject)</li>
+            <li>Attendance summaries</li>
+            <li>Exam result analysis</li>
+            <li>Fee collection status (for finance staff)</li>
+          </ul>
+        }
+      }
+    </section>
+  </div>
+</app-dashboard-shell>

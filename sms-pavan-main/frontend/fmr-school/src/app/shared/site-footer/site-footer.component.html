@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div>
+        <h3 class="site-footer__title">FMR School</h3>
+        @if (schoolTagline(); as t) {
+          <p class="site-footer__muted">{{ t }}</p>
+        } @else {
+          <p class="site-footer__muted">Committed to excellence in education since 1995. Nurturing minds, building futures.</p>
+        }
+        <div class="site-footer__social" aria-label="Social links">
+          <span>FB</span><span>IG</span><span>X</span><span>YT</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="site-footer__title">Quick Links</h3>
+        <ul class="site-footer__links">
+          <li><a routerLink="/" fragment="about">About Us</a></li>
+          <li><a routerLink="/" fragment="curriculum">Curriculum</a></li>
+          <li><a routerLink="/" fragment="admissions">Admissions</a></li>
+          <li><a routerLink="/" fragment="home">Facilities</a></li>
+          <li><a routerLink="/gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="site-footer__title">Useful Links</h3>
+        <ul class="site-footer__links">
+          <li><a routerLink="/" fragment="home">Careers</a></li>
+          <li><a routerLink="/" fragment="events">Events</a></li>
+          <li><a routerLink="/" fragment="home">News</a></li>
+          <li><a routerLink="/" fragment="home">Alumni</a></li>
+          <li><a routerLink="/" fragment="contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="site-footer__title">Contact Us</h3>
+        <p class="site-footer__muted">123 Education Lane, Knowledge District, City - 509412</p>
+        <p class="site-footer__muted">+91 6303606254</p>
+        <p class="site-footer__muted">info&#64;fmrschool.edu</p>
+      </div>
+    </div>
+    <div class="site-footer__copy">&copy; 2026 FMR School. All rights reserved. | Privacy Policy | Terms &amp; Conditions</div>
+  </div>
+</footer>

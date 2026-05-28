@@ -1,0 +1,93 @@
+<app-dashboard-shell tagline="Parent Dashboard" tone="amber">
+  <p class="welcome">Welcome, {{ username() }}.</p>
+  <div class="layout">
+    <aside class="sidebar">
+      <button type="button" class="sidebar__btn" [class.sidebar__btn--active]="active() === 'attendance'" (click)="select('attendance')">
+        1) Attendance
+      </button>
+      <button type="button" class="sidebar__btn" [class.sidebar__btn--active]="active() === 'exam-result'" (click)="select('exam-result')">
+        2) ExamResult
+      </button>
+      <button type="button" class="sidebar__btn" [class.sidebar__btn--active]="active() === 'homework'" (click)="select('homework')">
+        3) HomeWork&amp;Assignments
+      </button>
+      <button type="button" class="sidebar__btn" [class.sidebar__btn--active]="active() === 'fee-payments'" (click)="select('fee-payments')">
+        4) Fee Payments
+      </button>
+    </aside>
+    <section class="panel">
+      @switch (active()) {
+        @case ('attendance') {
+          <h2>Attendance</h2>
+          <div class="stats">
+            <div class="stat stat--present">
+              <p class="stat__label">Present Days</p>
+              <p class="stat__value">182</p>
+            </div>
+            <div class="stat stat--absent">
+              <p class="stat__label">Absent Days</p>
+              <p class="stat__value">6</p>
+            </div>
+            <div class="stat stat--pct">
+              <p class="stat__label">Attendance %</p>
+              <p class="stat__value">96.8%</p>
+            </div>
+          </div>
+        }
+        @case ('exam-result') {
+          <h2>ExamResult</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Marks</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mathematics</td>
+                  <td>92 / 100</td>
+                  <td>A+</td>
+                </tr>
+                <tr>
+                  <td>Science</td>
+                  <td>89 / 100</td>
+                  <td>A</td>
+                </tr>
+                <tr>
+                  <td>English</td>
+                  <td>91 / 100</td>
+                  <td>A+</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        }
+        @case ('homework') {
+          <h2>HomeWork&amp;Assignments</h2>
+          <ul class="hw-list">
+            <li>Math Worksheet - Due: 2026-03-28</li>
+            <li>Science Project Model - Due: 2026-04-02</li>
+            <li>English Essay - Due: 2026-03-30</li>
+          </ul>
+        }
+        @case ('fee-payments') {
+          <h2>Fee Payments</h2>
+          <div class="fees">
+            <div class="fee-row">
+              <span>Term 1 Fee</span>
+              <span class="paid">Paid</span>
+            </div>
+            <div class="fee-row">
+              <span>Term 2 Fee</span>
+              <span class="pending">Pending</span>
+            </div>
+            <p class="due">Due Date: 2026-04-10</p>
+          </div>
+        }
+      }
+    </section>
+  </div>
+</app-dashboard-shell>

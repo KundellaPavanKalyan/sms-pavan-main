@@ -1,0 +1,82 @@
+<app-dashboard-shell tagline="Student Dashboard" tone="purple">
+  <p class="welcome">Welcome, {{ username() }}.</p>
+
+  <div class="quick">
+    <button type="button" class="quick__card" (click)="quick('attendance')">
+      <div class="quick__label">Attendance</div>
+      <div class="quick__title">View</div>
+      <div class="quick__hint">Daily + monthly summary</div>
+    </button>
+    <button type="button" class="quick__card" (click)="quick('academics')">
+      <div class="quick__label">Exams</div>
+      <div class="quick__title">Results</div>
+      <div class="quick__hint">Schedules + marks</div>
+    </button>
+    <button type="button" class="quick__card" (click)="quick('finance')">
+      <div class="quick__label">Fees</div>
+      <div class="quick__title">Pay</div>
+      <div class="quick__hint">Dues + receipts</div>
+    </button>
+    <button type="button" class="quick__card" (click)="quick('library')">
+      <div class="quick__label">Library</div>
+      <div class="quick__title">Books</div>
+      <div class="quick__hint">Search + issued tracking</div>
+    </button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__head">
+        <div class="sidebar__title">Modules</div>
+        <div class="sidebar__hint">Select a section</div>
+      </div>
+      @for (m of modules; track m.id) {
+        <button type="button" class="sidebar__btn" [class.sidebar__btn--active]="active() === m.id" (click)="select(m.id)">
+          {{ m.label }}
+        </button>
+      }
+    </aside>
+    <section class="panel">
+      @switch (active()) {
+        @case ('academics') {
+          <h2>Academics</h2>
+          <ul>
+            <li>View timetable &amp; class schedule</li>
+            <li>Access assignments, homework, and study material</li>
+            <li>Submit assignments online</li>
+            <li>Exam schedules &amp; results</li>
+          </ul>
+        }
+        @case ('attendance') {
+          <h2>Attendance</h2>
+          <ul>
+            <li>Daily attendance record</li>
+            <li>Monthly/term-wise attendance summary</li>
+          </ul>
+        }
+        @case ('communication') {
+          <h2>Communication</h2>
+          <ul>
+            <li>Messaging with teachers/admin</li>
+            <li>Announcements &amp; circulars</li>
+            <li>Parent-teacher meeting schedules</li>
+          </ul>
+        }
+        @case ('finance') {
+          <h2>Finance</h2>
+          <ul>
+            <li>Fee payment portal</li>
+            <li>View fee dues &amp; receipts</li>
+          </ul>
+        }
+        @case ('library') {
+          <h2>Library</h2>
+          <ul>
+            <li>Search available books</li>
+            <li>Track issued/returned books</li>
+          </ul>
+        }
+      }
+    </section>
+  </div>
+</app-dashboard-shell>

@@ -1,0 +1,86 @@
+.welcome {
+  color: #374151;
+  margin: 0 0 1.25rem;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+.sidebar {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f3f4f6;
+  overflow: hidden;
+  height: fit-content;
+}
+
+.sidebar__head {
+  padding: 0.75rem 1rem;
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.sidebar__title {
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.sidebar__hint {
+  font-size: 0.75rem;
+  color: #1d4ed8;
+}
+
+.sidebar__btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-bottom: 1px solid #f3f4f6;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  color: #374151;
+}
+
+.sidebar__btn:hover {
+  background: #f9fafb;
+}
+
+.sidebar__btn--active {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f3f4f6;
+  padding: 1.5rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  color: #1e3a8a;
+}
+
+.panel ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.panel li + li {
+  margin-top: 0.5rem;
+}

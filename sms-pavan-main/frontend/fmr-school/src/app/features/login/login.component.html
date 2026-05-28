@@ -1,0 +1,32 @@
+<div class="login-page">
+  <header class="login-header">
+    <div class="login-header__inner">
+      <a routerLink="/" class="brand">
+        <span class="brand__logo">FMR</span>
+        <div>
+          <div class="brand__name">FMR School</div>
+          <div class="brand__sub">{{ roleLabel() }} Login</div>
+        </div>
+      </a>
+    </div>
+  </header>
+  <div class="login-body">
+    <div class="card">
+      <h1>{{ roleLabel() }} Login</h1>
+      <p class="hint">Use the matching role account (e.g. admin / admin123 for Admin).</p>
+      <form (submit)="submit($event)">
+        <label>Username</label>
+        <input [(ngModel)]="username" name="u" required placeholder="Enter username" />
+        <label>Password</label>
+        <input [(ngModel)]="password" name="p" type="password" required placeholder="Enter password" />
+        @if (error()) {
+          <p class="err">{{ error() }}</p>
+        }
+        <div class="actions">
+          <button type="submit" class="btn-primary">Login</button>
+          <a routerLink="/" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

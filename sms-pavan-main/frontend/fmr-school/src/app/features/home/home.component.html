@@ -1,0 +1,205 @@
+<section id="home" class="hero">
+  <div class="hero__slides">
+    @for (src of heroImages; track $index) {
+      <img
+        [src]="src"
+        alt=""
+        class="hero__img"
+        [class.hero__img--active]="$index === currentHeroIndex"
+      />
+    }
+  </div>
+  <div class="hero__overlay"></div>
+  <button type="button" class="hero__nav hero__nav--left" (click)="prevHero()" aria-label="Previous slide">&#8249;</button>
+  <button type="button" class="hero__nav hero__nav--right" (click)="nextHero()" aria-label="Next slide">&#8250;</button>
+  <div class="hero__content">
+    <div class="hero__badges">
+      <span>Pre-Primary</span><span>Primary</span><span>Middle School</span><span>High School</span>
+    </div>
+    <button type="button" class="btn btn--amber" (click)="scrollTo('admissions')">APPLY NOW</button>
+  </div>
+</section>
+
+<section id="about" class="section section--muted">
+  <div class="container">
+    <h2 class="section__title">Why Choose FMR School?</h2>
+    <div class="card-grid">
+      <article class="card card--g1"><h3>Excellence</h3><p>We strive for academic excellence and holistic development of every child.</p></article>
+      <article class="card card--g2"><h3>Innovation</h3><p>State-of-the-art facilities and innovative teaching methodologies.</p></article>
+      <article class="card card--g3"><h3>Values</h3><p>Building strong character and instilling core values in students.</p></article>
+      <article class="card card--g4"><h3>Leadership</h3><p>Fostering leadership qualities and critical thinking skills.</p></article>
+      <article class="card card--g5"><h3>Global Perspective</h3><p>Preparing students for a globalized world with international standards.</p></article>
+      <article class="card card--g6"><h3>Technology</h3><p>Integrating modern technology in learning for future-ready education.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--video">
+  <div class="container container--video">
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/YJn7lrkwFno?si=bJn5YA7Szblpda0P"
+        title="YouTube video player"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cta">
+  <div class="container container--narrow text-center">
+    <h2>Proud to Introduce: Top Ranked CBSE School for 2026-27</h2>
+    <p>FMR School stands among the top educational institutions, recognized for excellence in academics, sports, and co-curricular activities.</p>
+    <a routerLink="/gallery" class="btn btn--amber">Learn More</a>
+  </div>
+</section>
+
+<section
+  id="admissions"
+  class="section section--admissions"
+  style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/Schoolimage1.jpg')"
+>
+  <div class="admissions-overlay"></div>
+  <div class="admissions-inner">
+    <div class="form-card">
+      <h2>Admission Enquiry Form</h2>
+      <form (submit)="submitAdmission($event)">
+        <input [(ngModel)]="admission.parentName" name="parentName" placeholder="Parent's Name *" required />
+        <input [(ngModel)]="admission.email" name="email" type="email" placeholder="Email Address *" required />
+        <div class="form-row">
+          <input [(ngModel)]="admission.phone" name="phone" type="tel" placeholder="Phone Number *" required />
+          <input [(ngModel)]="admission.studentName" name="studentName" placeholder="Student's Name *" required />
+        </div>
+        <select [(ngModel)]="admission.grade" name="grade" required>
+          <option value="">Select Grade *</option>
+          <option value="nursery">Nursery</option>
+          <option value="lkg">LKG</option>
+          <option value="ukg">UKG</option>
+          @for (g of [1,2,3,4,5,6,7,8,9,10,11,12]; track g) {
+            <option [value]="g">Grade {{ g }}</option>
+          }
+        </select>
+        <textarea [(ngModel)]="admission.message" name="message" rows="3" placeholder="Message (Optional)"></textarea>
+        <button type="submit" class="btn btn--primary-wide">SUBMIT ENQUIRY</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <h2 class="section__title">FMR School: A Legacy of Excellence and Innovation</h2>
+    <p class="lead text-center">
+      With over three decades of commitment to quality education, FMR School has been shaping young minds and nurturing future leaders.
+    </p>
+    <div class="icon-grid">
+      <div><div class="icon-circle">&#127891;</div><h3>Academic Excellence</h3><p>Consistent top results in board examinations</p></div>
+      <div><div class="icon-circle">&#127942;</div><h3>Sports Excellence</h3><p>State and national level sports achievements</p></div>
+      <div><div class="icon-circle">&#127912;</div><h3>Creative Arts</h3><p>Award-winning programs in music, dance, and arts</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum" class="section">
+  <div class="container">
+    <h2 class="section__title">Innovative Curriculum and Pedagogical Excellence</h2>
+    <div class="curriculum-frame">
+      <img src="/curriculum/curriculum.png" alt="Curriculum" class="curriculum-img" />
+    </div>
+  </div>
+</section>
+
+<section class="section section--stories">
+  <div class="container">
+    <h2 class="section__title">Success Stories from FMR School</h2>
+    <div class="story-grid">
+      <article class="story-card">
+        <div class="story-head"><span class="story-avatar story-avatar--priya"><img src="/student3.jpg" alt="" /></span><div><strong>Priya Sharma</strong><div>Class of 2025</div></div></div>
+        <p class="italic">"FMR School gave me the perfect foundation."</p>
+      </article>
+      <article class="story-card">
+        <div class="story-head"><span class="story-avatar story-avatar--rahul"><img src="/student2.jpg" alt="" /></span><div><strong>Rahul Kumar</strong><div>Class of 2024</div></div></div>
+        <p class="italic">"The sports facilities and coaching are excellent."</p>
+      </article>
+      <article class="story-card">
+        <div class="story-head"><span class="story-avatar story-avatar--aisha"><img src="/Student1.png" alt="" /></span><div><strong>Aisha Patel</strong><div>Class of 2025</div></div></div>
+        <p class="italic">"The best decision my parents made was enrolling me here."</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--amber-cta text-center">
+  <div class="container container--narrow">
+    <h2>Ready to Build Your Child's Future with FMR School?</h2>
+    <p>Limited seats available for 2026-27</p>
+    <button type="button" class="btn btn--white" (click)="scrollTo('admissions')">APPLY NOW</button>
+  </div>
+</section>
+
+<section id="events" class="section">
+  <div class="container">
+    <h2 class="section__title">Upcoming Events</h2>
+    <p class="text-center muted">Stay updated with school activities, competitions, and celebrations.</p>
+    <div class="events-grid">
+      <article class="event-card">
+        <img src="/events/science-day.png" alt="" />
+        <div class="event-date">Apr 12, 2026</div>
+        <h3>Science Day</h3>
+        <p>Hands-on projects and presentations by students across grades.</p>
+        <div class="event-venue">Venue: Main Auditorium</div>
+      </article>
+      <article class="event-card event-card--amber">
+        <img src="/events/cultural-fest.png" alt="" />
+        <div class="event-date">May 03, 2026</div>
+        <h3>Cultural Fest</h3>
+        <p>Dance, music, and performances showcasing student talent.</p>
+        <div class="event-venue">Venue: Cultural Hall</div>
+      </article>
+      <article class="event-card event-card--sky">
+        <img src="/events/sports-day.png" alt="" />
+        <div class="event-date">Jun 18, 2026</div>
+        <h3>Sports Day</h3>
+        <p>Track, field, and team events to celebrate fitness and teamwork.</p>
+        <div class="event-venue">Venue: Sports Grounds</div>
+      </article>
+    </div>
+
+    <h3 class="section__subtitle">Event Videos</h3>
+    <p class="text-center small muted">Auto-scrolls. Hover or click a video to pause.</p>
+    <div
+      class="video-marquee-outer"
+      (mouseenter)="videoScrollPaused.set(true)"
+      (mouseleave)="videoScrollPaused.set(false)"
+    >
+      <div class="video-marquee-inner" [class.video-marquee-inner--paused]="videoScrollPaused()">
+        @for (video of eventVideosDoubled; track $index) {
+          <div class="video-tile" (mouseenter)="videoScrollPaused.set(true)" (click)="videoScrollPaused.set(true)">
+            <div class="video-embed">
+              <iframe [src]="video.url" [title]="video.title" loading="lazy" allowfullscreen></iframe>
+            </div>
+            <p class="video-caption">{{ video.title }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section section--contact">
+  <div class="container container--narrow">
+    <h2 class="section__title">Contact Us</h2>
+    <div class="form-card form-card--contact">
+      <form (submit)="submitContact($event)">
+        <input [(ngModel)]="contact.name" name="cname" placeholder="Your Name" />
+        <input [(ngModel)]="contact.email" name="cemail" type="email" placeholder="Your Email" />
+        <input [(ngModel)]="contact.phone" name="cphone" type="tel" placeholder="Your Phone" />
+        <textarea [(ngModel)]="contact.message" name="cmessage" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn--amber-wide">SUBMIT</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<app-site-footer />

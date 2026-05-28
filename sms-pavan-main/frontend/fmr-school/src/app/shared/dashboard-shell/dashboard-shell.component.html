@@ -1,0 +1,20 @@
+<div class="dash">
+  <header [attr.class]="'dash-header dash-header--' + tone">
+    <div class="dash-header__inner">
+      <a routerLink="/" class="dash-brand">
+        <span class="dash-brand__logo" [class]="'dash-brand__logo--' + tone">FMR</span>
+        <div class="dash-brand__text">
+          <div class="dash-brand__name">FMR School</div>
+          <div class="dash-brand__tag">{{ tagline }}</div>
+        </div>
+      </a>
+      <div class="dash-header__actions">
+        <span class="dash-user">{{ username }}</span>
+        <button type="button" class="dash-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+  <main class="dash-main">
+    <ng-content />
+  </main>
+</div>

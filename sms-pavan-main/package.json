@@ -1,0 +1,12 @@
+{
+  "name": "fmr-school",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FMR School — Angular SPA + ASP.NET Core Web API",
+  "scripts": {
+    "api": "dotnet run --project backend/FmrSchool.Api",
+    "web": "npm --prefix frontend/fmr-school run start",
+    "web:build": "npm --prefix frontend/fmr-school run build",
+    "web:prod": "npm --prefix frontend/fmr-school run build -- --configuration production"
+  }
+}
